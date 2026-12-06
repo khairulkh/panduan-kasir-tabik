@@ -1,0 +1,343 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Panduan Kasir Kopi Tabik</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root {
+  --bg: #f4f6f3; --surface: #ffffff; --surface-2: #edf1ec; --fg: #14201a; --muted: #5a6a60;
+  --line: #dde4de; --brand: #1f6b45; --brand-ink: #1f6b45; --on-brand: #ffffff; --brand-soft: #dcefe3;
+  --warn: #8a5300; --warn-soft: #fbefd9; --shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.05);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1310; --surface: #161e19; --surface-2: #1e2820; --fg: #eef3ef; --muted: #9bb0a3;
+    --line: #2a372f; --brand: #3fae78; --brand-ink: #7fd9a8; --on-brand: #04130b; --brand-soft: #1b3728;
+    --warn: #f0b35a; --warn-soft: #3a2c14; --shadow: none; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1310; --surface: #161e19; --surface-2: #1e2820; --fg: #eef3ef; --muted: #9bb0a3;
+  --line: #2a372f; --brand: #3fae78; --brand-ink: #7fd9a8; --on-brand: #04130b; --brand-soft: #1b3728;
+  --warn: #f0b35a; --warn-soft: #3a2c14; --shadow: none; color-scheme: dark;
+}
+
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 15px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 56px;
+}
+.wrap { max-width: 980px; margin: 0 auto; min-width: 0; }
+h1 { font-size: clamp(28px, 6vw, 42px); line-height: 1.12; letter-spacing: -.02em; margin: 6px 0 10px; text-wrap: balance; }
+h2 { font-size: 22px; letter-spacing: -.01em; margin: 44px 0 6px; text-wrap: balance; }
+h2 + .sub { color: var(--muted); margin: 0 0 16px; }
+h3 { font-size: 16px; margin: 0 0 4px; }
+p { margin: 0 0 12px; }
+a { color: var(--brand-ink); }
+:focus-visible { outline: 2px solid var(--brand-ink); outline-offset: 2px; border-radius: 4px; }
+.eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; font-weight: 600; color: var(--brand-ink); }
+.lead { color: var(--muted); font-size: 16px; max-width: 60ch; }
+.hero { background: var(--brand); color: var(--on-brand); border-radius: 20px; padding: 26px 22px; box-shadow: var(--shadow); }
+.hero .eyebrow, .hero .lead { color: var(--on-brand); opacity: .9; }
+.hero .lead { margin: 0; }
+.toc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.toc a { text-decoration: none; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 600; color: var(--fg); }
+.toc a:hover { border-color: var(--brand-ink); }
+
+.grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; min-width: 0; box-shadow: var(--shadow); }
+.ico { width: 36px; height: 36px; border-radius: 10px; background: var(--brand-soft); color: var(--brand-ink); display: grid; place-items: center; font-weight: 700; font-size: 15px; margin-bottom: 10px; }
+.card ul { margin: 6px 0 0; padding-left: 18px; }
+.card li { margin: 2px 0; }
+.muted { color: var(--muted); font-size: 14px; }
+
+.badge { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; background: var(--surface-2); color: var(--muted); margin-left: 6px; vertical-align: 2px; }
+.badge.admin { background: var(--warn-soft); color: var(--warn); }
+.badge.opt { background: var(--brand-soft); color: var(--brand-ink); }
+
+.steps { list-style: none; counter-reset: s; padding: 0; margin: 0; display: grid; gap: 10px; }
+.steps li { counter-increment: s; position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px 14px 62px; min-width: 0; }
+.steps li::before { content: counter(s); position: absolute; left: 14px; top: 14px; width: 32px; height: 32px; border-radius: 50%; background: var(--brand); color: var(--on-brand); display: grid; place-items: center; font-weight: 700; }
+.steps b { display: block; }
+.steps span.path { color: var(--muted); font-size: 13.5px; }
+
+.flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; margin: 10px 0 4px; }
+.flow .node { flex: 1 1 150px; background: var(--surface-2); border-radius: 12px; padding: 12px; font-size: 14px; min-width: 0; }
+.flow .node small { display: block; color: var(--brand-ink); font-weight: 700; font-size: 11.5px; letter-spacing: .05em; text-transform: uppercase; margin-bottom: 2px; }
+.flow .arrow { align-self: center; color: var(--muted); font-weight: 700; font-size: 18px; }
+
+.stamps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; max-width: 360px; margin: 12px 0 6px; }
+.stamp { aspect-ratio: 1; border-radius: 50%; border: 2px dashed var(--line); display: grid; place-items: center; font-size: 13px; font-weight: 700; color: var(--muted); }
+.stamp.on { background: var(--brand); border: 2px solid var(--brand); color: var(--on-brand); }
+.stamp.gift { background: var(--warn-soft); border: 2px solid var(--warn); color: var(--warn); font-size: 11.5px; }
+
+.callout { border-radius: 14px; padding: 14px 16px; margin: 14px 0; background: var(--brand-soft); }
+.callout.warn { background: var(--warn-soft); }
+.callout strong { display: block; margin-bottom: 2px; }
+
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); -webkit-overflow-scrolling: touch; }
+table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 14px; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { background: var(--surface-2); font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+tr:last-child td { border-bottom: 0; }
+.yes { color: var(--brand-ink); font-weight: 700; }
+.no { color: var(--muted); }
+
+.shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 8px; }
+figure { margin: 0; min-width: 0; }
+figure img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); background: var(--surface-2); }
+figcaption { font-size: 13px; color: var(--muted); margin-top: 6px; }
+
+.faq { display: grid; gap: 10px; }
+details { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; }
+summary { cursor: pointer; font-weight: 600; }
+details p { margin: 8px 0 0; color: var(--muted); }
+
+footer { margin-top: 48px; color: var(--muted); font-size: 13px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+
+<main class="wrap">
+
+<header class="hero">
+  <div class="eyebrow">Pedoman pengguna</div>
+  <h1>Panduan Kasir &amp; Pembukuan Kopi Tabik</h1>
+  <p class="lead">Semua fitur aplikasi, letaknya di mana, dan cara mengaktifkannya. Baca urutan pemasangan dulu, lalu gunakan bagian lain sebagai rujukan.</p>
+  <nav class="toc" aria-label="Daftar isi">
+    <a href="#peta">1. Peta aplikasi</a>
+    <a href="#pasang">2. Urutan pemasangan</a>
+    <a href="#fitur">3. Fitur per menu</a>
+    <a href="#aktifkan">4. Cara aktifkan</a>
+    <a href="#alur">5. Alur visual</a>
+    <a href="#akses">6. Hak akses</a>
+    <a href="#tanya">7. Tanya jawab</a>
+  </nav>
+</header>
+
+<h2 id="peta">1. Peta aplikasi</h2>
+<p class="sub">Menu di sisi kiri (komputer) atau bawah (HP). Menu bertanda <span class="badge admin">Admin</span> hanya terlihat untuk admin dan pemilik.</p>
+<div class="grid">
+  <div class="card"><div class="ico">Bd</div><h3>Beranda</h3><p class="muted">Ringkasan hari ini: penjualan, menu terlaris, metode bayar, pengingat, dan pelanggan yang lama tidak datang.</p></div>
+  <div class="card"><div class="ico">Ks</div><h3>Kasir</h3><p class="muted">Tempat membuat pesanan, memilih member, memberi diskon, dan menerima pembayaran.</p></div>
+  <div class="card"><div class="ico">Ps</div><h3>Pesanan</h3><p class="muted">Daftar semua pesanan per tanggal. Bisa dibuka, dicetak, atau dibatalkan.</p></div>
+  <div class="card"><div class="ico">Pl</div><h3>Pelanggan</h3><p class="muted">Daftar member, stempel, segmen, dan chat WhatsApp.</p></div>
+  <div class="card"><div class="ico">Kas</div><h3>Kas &amp; Shift</h3><p class="muted">Buka dan tutup kasir, catat uang masuk dan keluar, hitung selisih laci.</p></div>
+  <div class="card"><div class="ico">Lp</div><h3>Laporan <span class="badge admin">Admin</span></h3><p class="muted">Penjualan, menu, pembayaran, pembatalan, tutup kasir, buku kas, laba rugi, dan neraca.</p></div>
+  <div class="card"><div class="ico">Dp</div><h3>Layar Dapur <span class="badge opt">Opsional</span></h3><p class="muted">Pesanan tampil real time untuk barista. Aktifkan di Pengaturan, bagian Lanjutan.</p></div>
+  <div class="card"><div class="ico">Pg</div><h3>Pengaturan <span class="badge admin">Admin</span></h3><p class="muted">Semua pengaturan toko, dibagi dalam 8 tab.</p></div>
+</div>
+
+<h2 id="pasang">2. Urutan pemasangan</h2>
+<p class="sub">Kerjakan berurutan saat pertama kali memakai aplikasi. Perkiraan waktu 30 menit.</p>
+<ol class="steps">
+  <li><b>Isi identitas toko</b><span class="path">Pengaturan → Brand</span><br>Nama usaha, logo, dan warna brand.</li>
+  <li><b>Isi menu</b><span class="path">Pengaturan → Menu</span><br>Buat kategori dan produk, lengkap dengan harga dan foto. Tandai kategori minuman sebagai kategori Stempel.</li>
+  <li><b>Atur opsi menu</b><span class="path">Pengaturan → Opsi menu</span><br>Pilihan tambahan seperti gula, es, atau ukuran.</li>
+  <li><b>Atur pembayaran dan QRIS</b><span class="path">Pengaturan → Pembayaran &amp; QR</span><br>Pilih metode bayar dan upload screenshot QRIS toko.</li>
+  <li><b>Atur member dan stempel</b><span class="path">Pengaturan → Member &amp; stempel</span><br>Nyalakan program stempel, atur jumlah stempel per hadiah, dan tulis template WhatsApp.</li>
+  <li><b>Isi data struk dan pajak</b><span class="path">Pengaturan → Outlet &amp; struk</span><br>Nama outlet, nomor telepon, awalan nomor struk, dan tarif pajak.</li>
+  <li><b>Tambah karyawan</b><span class="path">Pengaturan → Karyawan</span><br>Setiap kasir punya akun sendiri agar riwayat transaksi jelas.</li>
+  <li><b>Cetak QR meja</b><span class="path">Pengaturan → Member &amp; stempel → QR meja</span><br>Tempel di setiap meja. Pelanggan bisa mendaftar sendiri dari HP.</li>
+  <li><b>Buka shift pertama</b><span class="path">Kas &amp; Shift</span><br>Isi uang awal di laci, lalu mulai berjualan.</li>
+  <li><b>Coba satu transaksi kecil</b><br>Termasuk satu pembayaran QRIS dengan nominal kecil, untuk memastikan uangnya masuk ke rekening Anda.</li>
+</ol>
+
+<h2 id="fitur">3. Fitur per menu</h2>
+<p class="sub">Setiap menu dengan langkah pemakaian utamanya.</p>
+
+<div class="grid">
+  <div class="card">
+    <div class="ico">Ks</div>
+    <h3>Kasir: membuat dan membayar pesanan</h3>
+    <ul>
+      <li>Ketuk produk. Pilih opsi, isi catatan item, lalu atur jumlah.</li>
+      <li>Pilih <b>Dine in</b> (isi nomor meja) atau <b>Take away</b>.</li>
+      <li>Tombol <b>Open bill</b> menyimpan pesanan tanpa dibayar. Pesanan bisa dilanjutkan nanti.</li>
+      <li>Tombol <b>Bayar</b> memilih metode bayar. Untuk lebih dari satu metode, pakai <i>split</i>.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ico">Mb</div>
+    <h3>Member di kasir</h3>
+    <ul>
+      <li>Ketuk <b>Member</b>, lalu pilih <b>Cari</b> (nama atau HP), <b>Scan QR</b> kartu, atau <b>Daftar baru</b>.</li>
+      <li>Saat member punya stempel cukup, muncul banner dan tombol <b>Gratis</b> pada minuman yang dipilih.</li>
+      <li>Setelah bayar, struk atau kartu stempel bisa langsung dikirim lewat WhatsApp.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ico">Dk</div>
+    <h3>Diskon dan catatan</h3>
+    <ul>
+      <li>Ketuk <b>+ Diskon / catatan</b>.</li>
+      <li>Pilih diskon <b>Rp</b> atau <b>%</b>, lalu isi nilainya.</li>
+      <li>Catatan pesanan tampil untuk dapur, misalnya “tanpa gula”.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ico">Ps</div>
+    <h3>Pesanan</h3>
+    <ul>
+      <li>Filter <b>Semua</b>, <b>Lunas</b>, atau <b>Batal</b>. Ganti tanggal dengan panah.</li>
+      <li>Ketuk satu pesanan untuk melihat detailnya, lalu <b>Cetak</b>.</li>
+      <li><b>Batalkan</b> wajib mengisi alasan. Pesanan lunas hanya bisa dibatalkan admin atau pemilik.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ico">Pl</div>
+    <h3>Pelanggan</h3>
+    <ul>
+      <li>Filter segmen: <b>Semua</b>, <b>Lama tidak datang</b>, <b>Loyal</b>, <b>Reguler</b>, <b>Baru</b>.</li>
+      <li>Ketuk nama untuk melihat kartu stempel, riwayat stempel, dan izin WhatsApp.</li>
+      <li>Tombol <b>Chat</b> hanya aktif untuk member yang memberi izin.</li>
+      <li>Member yang tidak dipakai lagi bisa dinonaktifkan dari halaman detailnya.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ico">Ks</div>
+    <h3>Kas &amp; Shift</h3>
+    <ul>
+      <li><b>Buka shift</b>: isi uang laci awal. Ada pilihan nominal cepat.</li>
+      <li><b>Catat kas</b>: Pengeluaran, Pemasukan, atau Transfer / Setor (admin).</li>
+      <li><b>Tutup kasir</b>: isi total uang, atau hitung per pecahan. Sistem menghitung selisihnya.</li>
+      <li>Transaksi kas yang salah bisa dibatalkan dengan alasan.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ico">Lp</div>
+    <h3>Laporan <span class="badge admin">Admin</span></h3>
+    <ul>
+      <li><b>Penjualan</b>, <b>Menu</b>, dan <b>Pembayaran</b> untuk melihat apa yang laku dan bagaimana dibayar.</li>
+      <li><b>Pembatalan</b> dan <b>Tutup Kasir</b> untuk pengawasan.</li>
+      <li><b>Buku Kas</b> dan <b>Laba / Rugi</b> untuk pembukuan.</li>
+      <li><b>Neraca</b> hanya terlihat di <b>Mode lanjutan</b>.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ico">Dp</div>
+    <h3>Layar Dapur</h3>
+    <ul>
+      <li>Pesanan baru langsung muncul tanpa perlu refresh.</li>
+      <li>Cocok dibuka di tablet atau laptop dekat barista.</li>
+      <li>Aktifkan di <b>Pengaturan → Lanjutan → Layar dapur</b>.</li>
+    </ul>
+  </div>
+</div>
+
+<h3 style="margin:24px 0 10px">Tab Pengaturan</h3>
+<div class="tbl"><table>
+  <thead><tr><th>Tab</th><th>Isinya</th><th>Siapa</th></tr></thead>
+  <tbody>
+    <tr><td><b>Brand</b></td><td>Logo toko, nama usaha, warna brand</td><td>Admin</td></tr>
+    <tr><td><b>Menu</b></td><td>Kategori (termasuk tanda Stempel), produk, harga, foto, status aktif</td><td>Admin</td></tr>
+    <tr><td><b>Opsi menu</b></td><td>Grup pilihan tambahan dan isinya</td><td>Admin</td></tr>
+    <tr><td><b>Pembayaran &amp; QR</b></td><td>Metode bayar, upload QRIS, nama di atas QR, akun kas atau bank tujuan</td><td>Admin</td></tr>
+    <tr><td><b>Member &amp; stempel</b></td><td>Program stempel, aturan stempel, label pelanggan, template WhatsApp, QR meja</td><td>Admin</td></tr>
+    <tr><td><b>Outlet &amp; struk</b></td><td>Nama outlet, telepon, Instagram, awalan nomor struk, teks bawah struk, pajak. Bagian Lanjutan muncul di Mode lanjutan</td><td>Admin</td></tr>
+    <tr><td><b>Karyawan</b></td><td>Tambah akun, ubah peran, nonaktifkan akun</td><td>Admin</td></tr>
+    <tr><td><b>Lanjutan</b></td><td>Mode lanjutan dan Layar dapur</td><td>Pemilik</td></tr>
+  </tbody>
+</table></div>
+
+<figure style="margin-top:20px">
+  <div class="shots">
+    <figure><img src="img/beranda-desktop.jpg" alt="Tampilan Beranda di komputer" loading="lazy"><figcaption>Beranda di komputer: ringkasan hari ini.</figcaption></figure>
+    <figure><img src="img/kasir-hp.jpg" alt="Tampilan Kasir di HP" loading="lazy"><figcaption>Kasir di HP: produk, member, dan bayar.</figcaption></figure>
+    <figure><img src="img/pelanggan-kartu.jpg" alt="Pelanggan dan kartu stempel" loading="lazy"><figcaption>Pelanggan dan kartu stempel.</figcaption></figure>
+  </div>
+</figure>
+
+<h2 id="aktifkan">4. Cara mengaktifkan fitur khusus</h2>
+<p class="sub">Fitur di bawah tidak aktif sampai Anda mengatur atau menyalakannya. Semua langkah ada di Pengaturan.</p>
+<div class="tbl"><table>
+  <thead><tr><th>Fitur</th><th>Letaknya</th><th>Cara mengaktifkan</th><th>Hasilnya</th></tr></thead>
+  <tbody>
+    <tr><td><b>Logo toko</b></td><td>Brand</td><td>Upload logo persegi berlatar polos</td><td>Tampil di bar atas, struk, dan kartu stempel</td></tr>
+    <tr><td><b>Warna brand</b></td><td>Brand</td><td>Pilih warna dari pilihan atau warna lain</td><td>Tombol, kartu, dan kartu stempel ikut warna ini</td></tr>
+    <tr><td><b>Mode gelap</b></td><td>Otomatis</td><td>Tidak perlu diatur. Ikut pengaturan gelap di HP atau komputer</td><td>Tampilan berubah otomatis</td></tr>
+    <tr><td><b>Foto menu</b></td><td>Menu → produk</td><td>Upload foto produk. Gambar dikecilkan otomatis</td><td>Tanpa foto, tampil inisial nama produk</td></tr>
+    <tr><td><b>QRIS nominal otomatis</b></td><td>Pembayaran &amp; QR</td><td>Upload screenshot QRIS dari aplikasi bank atau e-wallet</td><td>Saat bayar QRIS, QR berisi total tagihan</td></tr>
+    <tr><td><b>Program stempel</b></td><td>Member &amp; stempel</td><td>Nyalakan <i>Program aktif</i></td><td>Stempel mulai tercatat saat transaksi lunas</td></tr>
+    <tr><td><b>Stempel per kategori</b></td><td>Menu → Kategori</td><td>Nyalakan <i>Stempel untuk [nama kategori]</i></td><td>Setiap gelas di kategori itu dihitung 1 stempel</td></tr>
+    <tr><td><b>Hadiah gratis</b></td><td>Member &amp; stempel → Aturan stempel</td><td>Isi jumlah stempel per hadiah, nama hadiah, dan nilai maksimum (0 = gratis penuh)</td><td>Tombol <b>Gratis</b> muncul di kasir</td></tr>
+    <tr><td><b>Label pelanggan</b></td><td>Member &amp; stempel → Label pelanggan</td><td>Atur minimal kunjungan untuk Loyal dan jumlah hari untuk Lama tidak datang</td><td>Segmen di halaman Pelanggan terisi otomatis</td></tr>
+    <tr><td><b>Chat WhatsApp</b></td><td>Member &amp; stempel → Template pesan</td><td>Tulis template. Pakai {nama} dan {usaha}</td><td>Tombol Chat aktif untuk member yang memberi izin</td></tr>
+    <tr><td><b>Daftar mandiri dari meja</b></td><td>Member &amp; stempel → QR meja</td><td>Cetak QR dan tempel di meja</td><td>Pelanggan daftar dari HP dan langsung dapat kartu stempel web</td></tr>
+    <tr><td><b>Mode lanjutan</b></td><td>Lanjutan</td><td>Pemilik menyalakan <i>Mode lanjutan</i></td><td>Muncul: bagan akun, neraca, service charge, pembulatan, jam ganti hari, peringatan open bill, dan tambah outlet</td></tr>
+    <tr><td><b>Service charge dan pembulatan</b></td><td>Outlet &amp; struk → Lanjutan</td><td>Mode lanjutan harus aktif dulu. Isi persen service dan pilih pembulatan</td><td>Dihitung otomatis di setiap pesanan</td></tr>
+    <tr><td><b>Jam ganti hari</b></td><td>Outlet &amp; struk → Lanjutan</td><td>Mode lanjutan harus aktif dulu. Isi jam pergantian hari</td><td>Transaksi sebelum jam itu masuk laporan hari sebelumnya</td></tr>
+    <tr><td><b>Layar dapur</b></td><td>Lanjutan</td><td>Nyalakan <i>Layar dapur</i></td><td>Menu Layar Dapur muncul</td></tr>
+    <tr><td><b>Tambah outlet</b></td><td>Outlet &amp; struk</td><td>Mode lanjutan harus aktif dulu, lalu tekan Tambah outlet</td><td>Outlet baru bisa dipilih dari bar atas</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="alur">5. Alur visual</h2>
+<p class="sub">Tiga alur yang paling sering dipakai.</p>
+
+<h3 style="margin-top:20px">A. Bayar dengan QRIS</h3>
+<div class="flow" role="list">
+  <div class="node" role="listitem"><small>1 · Kasir</small>Pilih metode QRIS</div><span class="arrow" aria-hidden="true">→</span>
+  <div class="node" role="listitem"><small>2 · Layar</small>QR berisi total tagihan muncul</div><span class="arrow" aria-hidden="true">→</span>
+  <div class="node" role="listitem"><small>3 · Pelanggan</small>Scan dan bayar dari aplikasi</div><span class="arrow" aria-hidden="true">→</span>
+  <div class="node" role="listitem"><small>4 · Kasir</small>Cek notifikasi uang masuk</div><span class="arrow" aria-hidden="true">→</span>
+  <div class="node" role="listitem"><small>5 · Kasir</small>Tekan <b>Sudah diterima</b></div>
+</div>
+<div class="callout warn"><strong>Penting</strong>Uang masuk ke rekening Anda, bukan ke aplikasi ini. Tekan <b>Sudah diterima</b> hanya setelah notifikasi bank atau e-wallet muncul.</div>
+
+<h3 style="margin-top:24px">B. Stempel dan hadiah gratis</h3>
+<p>Contoh dengan aturan 9 stempel untuk 1 hadiah. Angka ini bisa diubah di Member &amp; stempel.</p>
+<div class="stamps" aria-label="Contoh 9 stempel, 8 terisi dan 1 hadiah">
+  <div class="stamp on">1</div><div class="stamp on">2</div><div class="stamp on">3</div><div class="stamp on">4</div><div class="stamp on">5</div>
+  <div class="stamp on">6</div><div class="stamp on">7</div><div class="stamp on">8</div><div class="stamp gift">Gratis</div>
+</div>
+<p class="muted">Kasir mencatat stempel otomatis dari gelas yang dibeli. Saat stempel cukup, tekan <b>Gratis</b> pada minuman yang ditukar. Nilai hadiah tercatat sebagai beban promosi di pembukuan.</p>
+
+<h3 style="margin-top:24px">C. Pelanggan daftar sendiri dari meja</h3>
+<div class="flow" role="list">
+  <div class="node" role="listitem"><small>1</small>Scan QR meja</div><span class="arrow" aria-hidden="true">→</span>
+  <div class="node" role="listitem"><small>2</small>Isi nama dan nomor HP, centang izin WhatsApp</div><span class="arrow" aria-hidden="true">→</span>
+  <div class="node" role="listitem"><small>3</small>Tekan <b>Daftar &amp; lihat kartu</b></div><span class="arrow" aria-hidden="true">→</span>
+  <div class="node" role="listitem"><small>4</small>Kartu stempel dan QR member terbuka di browser</div>
+</div>
+<p class="muted">Pelanggan tidak perlu install aplikasi. Kasir cukup scan QR member di kartu, atau cari dengan nomor HP.</p>
+
+<div class="shots" style="margin-top:20px">
+  <figure><img src="img/kasir-pesanan.png" alt="Layar kasir saat membuat pesanan" loading="lazy"><figcaption>Membuat pesanan di kasir.</figcaption></figure>
+  <figure><img src="img/struk.png" alt="Contoh struk" loading="lazy"><figcaption>Contoh struk, termasuk info stempel member.</figcaption></figure>
+  <figure><img src="img/tutup-kasir.png" alt="Layar tutup kasir" loading="lazy"><figcaption>Tutup kasir dan hitung selisih.</figcaption></figure>
+  <figure><img src="img/laba-rugi.png" alt="Laporan laba rugi" loading="lazy"><figcaption>Laporan laba rugi.</figcaption></figure>
+</div>
+
+<h2 id="akses">6. Hak akses</h2>
+<p class="sub">Peran menentukan apa yang bisa dilihat dan diubah. Peran diatur di Pengaturan → Karyawan.</p>
+<div class="tbl"><table>
+  <thead><tr><th>Kemampuan</th><th>Kasir</th><th>Admin</th><th>Pemilik</th></tr></thead>
+  <tbody>
+    <tr><td>Jualan, open bill, member, kas laci, tutup kasir</td><td class="yes">Ya</td><td class="yes">Ya</td><td class="yes">Ya</td></tr>
+    <tr><td>Melihat laporan dan data pelanggan lengkap</td><td class="no">Tidak</td><td class="yes">Ya</td><td class="yes">Ya</td></tr>
+    <tr><td>Transfer / setor kas</td><td class="no">Tidak</td><td class="yes">Ya</td><td class="yes">Ya</td></tr>
+    <tr><td>Membatalkan pesanan lunas</td><td class="no">Tidak</td><td class="yes">Ya</td><td class="yes">Ya</td></tr>
+    <tr><td>Mengubah pengaturan toko</td><td class="no">Tidak</td><td class="yes">Ya</td><td class="yes">Ya</td></tr>
+    <tr><td>Mode lanjutan, Layar dapur, dan peran pemilik</td><td class="no">Tidak</td><td class="no">Tidak</td><td class="yes">Ya</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="tanya">7. Tanya jawab</h2>
+<p class="sub">Masalah yang paling sering muncul.</p>
+<div class="faq">
+  <details><summary>Stempel tidak bertambah setelah transaksi</summary><p>Pastikan <i>Program aktif</i> menyala di Member &amp; stempel. Pastikan juga kategori produk sudah bertanda Stempel di Menu. Pesanan harus dibayar (lunas), belum cukup hanya open bill.</p></details>
+  <details><summary>Tombol Gratis tidak muncul</summary><p>Member harus sudah mencapai jumlah stempel sesuai aturan. Cek jumlah stempel di kartu member.</p></details>
+  <details><summary>Scan QR gagal dengan pesan “QR bukan kartu member usaha ini”</summary><p>QR tersebut bukan dari kartu toko ini. Gunakan kartu stempel yang dibuat toko Anda, atau cari dengan nomor HP.</p></details>
+  <details><summary>QR QRIS tidak tampil saat bayar</summary><p>Buka Pengaturan → Pembayaran &amp; QR, lalu cek metode QRIS sudah punya screenshot QRIS. Upload ulang screenshot yang jelas dan penuh jika perlu.</p></details>
+  <details><summary>Neraca tidak terlihat di Laporan</summary><p>Neraca hanya muncul saat Mode lanjutan aktif. Pemilik bisa menyalakannya di Pengaturan → Lanjutan.</p></details>
+  <details><summary>Pesan WhatsApp tidak bisa dikirim ke member</summary><p>Chat hanya tersedia untuk member yang memberi izin WhatsApp. Member lain tampil dengan label Tanpa izin WA.</p></details>
+</div>
+
+<footer>Panduan ini mengikuti versi aplikasi yang sekarang dipakai. Jika ada fitur yang tampak berbeda di layar, periksa tab dan menu yang sesuai di Pengaturan.</footer>
+
+</main>
+
+</body></html>
